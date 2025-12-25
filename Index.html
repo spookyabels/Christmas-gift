@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Merry Christmas</title>
+
+<style>
+  body {
+    margin: 0;
+    background: radial-gradient(circle, #0b0b0b, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .container {
+    position: relative;
+    width: 360px;
+    max-width: 95vw;
+  }
+
+  img {
+    width: 100%;
+    border-radius: 14px;
+    display: block;
+  }
+
+  #gift {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    cursor: pointer;
+    animation: wiggle 2.5s infinite;
+    transition: transform 1s ease, opacity 1s ease;
+  }
+
+  #gift.open {
+    animation: none;
+    transform: scale(1.4) rotate(12deg);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .label {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-family: sans-serif;
+    font-size: 16px;
+    z-index: 4;
+    transition: opacity 0.5s ease;
+  }
+
+  .label.hide {
+    opacity: 0;
+  }
+
+  @keyframes wiggle {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(1.5deg); }
+    50% { transform: rotate(-1.5deg); }
+    75% { transform: rotate(1deg); }
+    100% { transform: rotate(0deg); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <!-- Your hidden image -->
+  <img src="ticket.jpg" alt="Surprise Reveal">
+
+  <!-- Gift overlay -->
+  <img id="gift" src="gift.jpg" alt="Christmas Gift">
+  <div class="label">🎄 Merry Christmas — tap to open</div>
+</div>
+
+<script>
+  const gift = document.getElementById("gift");
+  const label = document.querySelector(".label");
+
+  gift.addEventListener("click", () => {
+    gift.classList.add("open");
+    label.classList.add("hide");
+  });
+</script>
+
+</body>
+</html>
